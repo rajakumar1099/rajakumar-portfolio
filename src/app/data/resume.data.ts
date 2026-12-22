@@ -37,7 +37,7 @@ export const PROFILE = {
   email: 'rajakumarsaravanan@gmail.com',
   noticePeriod: '45 days',
   summary:
-    'Angular Developer with 6+ years of experience developing scalable enterprise web applications, with strong expertise in Angular, TypeScript, JavaScript, HTML5, CSS3, RxJS, and NgRx, supported by Core Java basics and Java / Spring Boot REST API exposure. Skilled in building responsive, high-performance user interfaces and integrating REST APIs. Experienced in real-time features using Server-Sent Events (SSE) and WebSockets, multi-tenant authorization, debugging, problem-solving, and application performance optimization. Good understanding of microservices architecture and API integration, with hands-on experience in Git, CI/CD pipelines, and Agile / Scrum delivery. Skilled in AI-assisted development using Muse, Microsoft 365 Copilot, Claude, and Gemini for writing tests and managing code, with hands-on experience writing Playwright UI test cases using MCP tools.',
+    'Angular Developer with 6+ years of experience developing scalable enterprise web applications, with strong expertise in Angular (versions 12 through the latest), TypeScript, JavaScript, HTML5, CSS3, RxJS, and NgRx, supported by Core Java basics and Java / Spring Boot REST API exposure. Skilled in building responsive, high-performance user interfaces and integrating REST APIs. Experienced in real-time features using Server-Sent Events (SSE) and WebSockets, multi-tenant authorization, debugging, problem-solving, and application performance optimization. Good understanding of microservices architecture and API integration, with hands-on experience in Git, CI/CD pipelines, and Agile / Scrum delivery. Skilled in AI-assisted development using Muse, Microsoft 365 Copilot, Claude, and Gemini for writing tests and managing code, with hands-on experience writing Playwright UI test cases using MCP tools.',
   strengths: [
     {
       heading: 'Angular at the core',
@@ -49,7 +49,7 @@ export const PROFILE = {
     },
     {
       heading: 'AI-assisted, test-backed',
-      text: 'Muse, Microsoft 365 Copilot, Claude and Gemini in the daily workflow, with Playwright UI tests written using MCP tools.',
+      text: 'Muse, Microsoft 365 Copilot, Claude and Gemini in the daily workflow, with unit testing in Jasmine, Karma and Jest, plus Playwright UI tests written using MCP tools.',
     },
   ],
   stats: [
@@ -64,7 +64,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'frontend',
     label: 'Frontend',
-    skills: ['Angular', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3 (Flexbox, Grid)', 'RxJS', 'NgRx (Redux)', 'Angular Material', 'PrimeNG', 'Tailwind CSS', 'Bootstrap', 'ngx-bootstrap', 'JSP', 'jQuery'],
+    skills: ['Angular (12 → latest)', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3 (Flexbox, Grid)', 'RxJS', 'NgRx (Redux)', 'Angular Material', 'PrimeNG', 'Tailwind CSS', 'Bootstrap', 'ngx-bootstrap', 'JSP', 'jQuery'],
   },
   {
     id: 'backend',
@@ -90,7 +90,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'ai',
     label: 'AI-Assisted Development & Testing',
-    skills: ['Muse', 'Microsoft 365 Copilot', 'Claude', 'Gemini', 'Playwright', 'MCP (Model Context Protocol)', 'UI Automation Testing'],
+    skills: ['Muse', 'Microsoft 365 Copilot', 'Claude', 'Gemini', 'Playwright', 'Jasmine', 'Karma', 'Jest', 'Unit Testing', 'MCP (Model Context Protocol)', 'UI Automation Testing'],
   },
 ];
 
