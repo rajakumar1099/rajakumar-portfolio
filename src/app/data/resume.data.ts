@@ -1,11 +1,10 @@
 /**
  * Single source of truth for portfolio content.
  *
- * To wire up LinkedIn later, paste the exact profile URL into
- * LINKEDIN_URL below — every LinkedIn button on the site reads it.
+ * Every LinkedIn button on the site reads LINKEDIN_URL below.
  * Leave it empty and the buttons show a "link coming soon" toast.
  */
-export const LINKEDIN_URL: string = '';
+export const LINKEDIN_URL: string = 'https://www.linkedin.com/in/rajakumarsaravanan';
 export const GITHUB_URL = 'https://github.com/rajakumar1099';
 
 export interface SkillGroup {
