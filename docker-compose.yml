@@ -1,0 +1,25 @@
+services:
+  portfolio:
+    build: .
+    container_name: rajakumar-portfolio
+    restart: unless-stopped
+    # Local only — public access goes through the Cloudflare Tunnel.
+    ports:
+      - "127.0.0.1:8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: rajakumar-cloudflared
+    restart: unless-stopped
+    # Token comes from .env on the server (never commit a real token).
+    # Create the tunnel in Cloudflare Zero Trust > Networks > Tunnels,
+    # then add Public Hostname: rajakumar.pro -> HTTP -> portfolio:80
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    depends_on:
+      - portfolio

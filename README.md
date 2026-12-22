@@ -4,7 +4,7 @@ Personal portfolio website for **Rajakumar**, an Angular Developer based in
 Madurai, Tamil Nadu, India, with 6+ years of experience building scalable
 enterprise web applications with Angular, TypeScript, RxJS, and NgRx.
 
-Live site (GitHub Pages): https://rajakumar1099.github.io/rajakumar-portfolio/
+Live site: https://rajakumar.pro (self-hosted with Docker + Cloudflare Tunnel)
 
 ## Tech stack
 
@@ -49,11 +49,67 @@ npm test           # unit tests (Vitest)
 npm run build      # production build into dist/portfolio/browser
 ```
 
-## Deployment
+## Deployment (Docker + Cloudflare Tunnel)
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which installs
-dependencies with `npm ci`, builds with `--base-href /rajakumar-portfolio/`, and deploys
-to GitHub Pages using the official Pages actions.
+The site is self-hosted on a home server with Docker and exposed to the
+internet through a Cloudflare Tunnel — no open ports or static IP needed.
+Two containers run via `docker-compose.yml`:
 
-One-time setup in the repository: **Settings → Pages → Build and deployment →
-Source: GitHub Actions**.
+- **portfolio** — multi-stage Docker build (Node 24 → nginx) serving the
+  Angular app; bound to `127.0.0.1:8080` on the server only.
+- **cloudflared** — Cloudflare Tunnel connector; public traffic for
+  `rajakumar.pro` arrives through the tunnel to `portfolio:80`.
+
+### Prerequisites
+
+- `rajakumar.pro` DNS managed by Cloudflare.
+- Docker Engine + Docker Compose plugin installed on the server.
+
+### 1. Create the Cloudflare Tunnel (one time)
+
+1. Cloudflare dashboard → **Zero Trust → Networks → Tunnels → Create a
+   tunnel** → choose **Cloudflared**, name it (e.g. `rajakumar-portfolio`).
+2. Copy the tunnel **token** shown in the install command.
+3. In the tunnel's **Public Hostname** tab, add:
+   - Subdomain: *(blank)*, Domain: `rajakumar.pro`
+   - Type: `HTTP`, URL: `portfolio:80`
+   - Optionally repeat with subdomain `www` pointing to the same service.
+
+### 2. Run it on the server
+
+```bash
+ssh Rajakumar1099@192.168.1.18
+
+git clone https://github.com/rajakumar1099/rajakumar-portfolio.git
+# (or, if already cloned: cd rajakumar-portfolio && git pull)
+cd rajakumar-portfolio
+
+cp .env.example .env
+nano .env          # paste the real TUNNEL_TOKEN
+
+docker compose up -d --build
+docker compose ps
+docker compose logs -f cloudflared   # check the tunnel connects
+curl -I http://127.0.0.1:8080        # local check
+```
+
+Then open **https://rajakumar.pro**.
+
+### Updating
+
+```bash
+cd rajakumar-portfolio
+git pull
+docker compose up -d --build
+```
+
+or simply `./deploy.sh`.
+
+> The real tunnel token lives only in `.env` on the server — it is
+> git-ignored and must never be committed.
+
+### Alternative: GitHub Pages
+
+A GitHub Actions workflow (`.github/workflows/deploy.yml`, added manually)
+can also build with `--base-href /rajakumar-portfolio/` and deploy to GitHub
+Pages after enabling **Settings → Pages → Source: GitHub Actions**.
