@@ -1,0 +1,46 @@
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  &.scrolled { border-bottom-color: var(--border); }
+}
+.bar { display: flex; align-items: center; gap: 1rem; min-height: 68px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.12rem; margin-right: auto;
+}
+.brand-mark {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.nav { display: flex; gap: 1.6rem; }
+.nav a { text-decoration: none; font-weight: 700; color: var(--muted); position: relative; padding: 0.3rem 0; }
+.nav a::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+}
+.nav a:hover { color: var(--text); }
+.nav a:hover::after { transform: scaleX(1); }
+.actions { display: flex; gap: 0.5rem; }
+.icon-btn {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  .menu-btn { display: grid; }
+  .nav {
+    position: absolute; top: 68px; left: 1rem; right: 1rem; flex-direction: column; gap: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 0.6rem 1.1rem;
+    opacity: 0; pointer-events: none; transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .nav.open { opacity: 1; pointer-events: auto; transform: none; }
+  .nav a { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .nav a:last-child { border-bottom: 0; }
+}

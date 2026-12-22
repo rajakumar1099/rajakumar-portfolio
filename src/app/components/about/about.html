@@ -1,0 +1,25 @@
+<section id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div [appReveal]="0">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title" id="about-heading">Angular-strong, product-minded<span class="title-accent"></span></h2>
+    </div>
+    <p class="summary" [appReveal]="80">{{ profile.summary }}</p>
+    <div class="stats">
+      @for (stat of profile.stats; track stat.label; let i = $index) {
+        <div class="stat card" [appReveal]="i * 90">
+          <strong [appCountUp]="stat.value" [suffix]="stat.suffix">{{ stat.value }}{{ stat.suffix }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+    <div class="strengths">
+      @for (item of profile.strengths; track item.heading; let i = $index) {
+        <article class="strength card" [appReveal]="i * 110">
+          <h3>{{ item.heading }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

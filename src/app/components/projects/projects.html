@@ -1,0 +1,35 @@
+<section id="projects" aria-labelledby="projects-heading">
+  <div class="container">
+    <div [appReveal]="0">
+      <p class="eyebrow">Projects</p>
+      <h2 class="section-title" id="projects-heading">Things I've built<span class="title-accent"></span></h2>
+      <p class="section-lead">Side projects where Angular meets real users — a clinic platform in daily use and an AI-assisted analysis tool.</p>
+    </div>
+    <div class="grid">
+      @for (project of projects; track project.name; let i = $index) {
+        <article class="project card" [appReveal]="i * 120">
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-body">
+              <div class="mock-side"></div>
+              <div class="mock-main">
+                <div class="mock-line wide"></div>
+                <div class="mock-line"></div>
+                <div class="mock-row"><div></div><div></div><div></div></div>
+                <div class="mock-chart"><i style="--h:38%"></i><i style="--h:64%"></i><i style="--h:50%"></i><i style="--h:86%"></i><i style="--h:70%"></i></div>
+              </div>
+            </div>
+          </div>
+          <p class="kind">{{ project.kind }}</p>
+          <h3>{{ project.name }}</h3>
+          <p class="desc">{{ project.description }}</p>
+          <ul aria-label="Technologies used">
+            @for (tech of project.stack; track tech) {
+              <li class="chip">{{ tech }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

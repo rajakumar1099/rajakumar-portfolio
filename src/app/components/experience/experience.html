@@ -1,0 +1,39 @@
+<section id="experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <div [appReveal]="0">
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title" id="experience-heading">Where I've worked<span class="title-accent"></span></h2>
+      <p class="section-lead">Six-plus years across enterprise web applications, real-time interfaces, and mobile — Angular at the centre throughout.</p>
+    </div>
+    <div class="timeline" [style.--tl]="fill()">
+      @for (role of roles; track role.company; let i = $index) {
+        <article class="role" [appReveal]="i * 100">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="role-card card">
+            <div class="role-head">
+              <div>
+                <h3>{{ role.title }}</h3>
+                <p class="company">{{ role.company }}</p>
+              </div>
+              <div class="role-meta">
+                <span class="period">{{ role.period }}</span>
+                @if (role.badge) { <span class="badge">{{ role.badge }}</span> }
+              </div>
+            </div>
+            <ul>
+              @for (point of visibleHighlights(i); track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+            @if (hasMore(i)) {
+              <button type="button" class="toggle" (click)="toggle(i)" [attr.aria-expanded]="isExpanded(i)">
+                {{ isExpanded(i) ? 'Show less' : 'Show more' }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" [class.up]="isExpanded(i)"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

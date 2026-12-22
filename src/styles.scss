@@ -1,0 +1,115 @@
+/* Rajakumar — portfolio global styles */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --text: #141a2a;
+  --muted: #55607a;
+  --border: #dde3f0;
+  --accent: #dd0031; /* Angular red */
+  --accent-2: #7c3aed;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --shadow: 0 18px 45px -18px rgb(20 26 42 / 0.25);
+  --radius: 18px;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Sora', var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0b0f1c;
+  --surface: #121830;
+  --surface-2: #1a2142;
+  --text: #eef1fb;
+  --muted: #a3aec9;
+  --border: #26305a;
+  --accent: #ff4d6d;
+  --accent-2: #a78bfa;
+  --shadow: 0 18px 45px -18px rgb(0 0 0 / 0.65);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0b0f1c; --surface: #121830; --surface-2: #1a2142;
+    --text: #eef1fb; --muted: #a3aec9; --border: #26305a;
+    --accent: #ff4d6d; --accent-2: #a78bfa;
+    --shadow: 0 18px 45px -18px rgb(0 0 0 / 0.65);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+section { padding: clamp(3.5rem, 9vw, 6.5rem) 0; scroll-margin-top: 84px; }
+
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 0.6rem;
+}
+.section-title {
+  font-family: var(--font-head); font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em;
+}
+.section-lead { color: var(--muted); max-width: 46rem; margin: 0 0 2.2rem; }
+.title-accent {
+  display: block; width: 56px; height: 4px; border-radius: 99px; margin-top: 1rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left;
+}
+.reveal-ready .title-accent { transform: scaleX(0); transition: transform 0.8s ease 0.15s; }
+.reveal-ready.is-visible .title-accent { transform: scaleX(1); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.55rem; justify-content: center;
+  padding: 0.78rem 1.35rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.96rem;
+  text-decoration: none; cursor: pointer; font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent-2); }
+.btn-primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #fff; border-color: transparent;
+}
+.btn svg { width: 19px; height: 19px; flex: none; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.chip {
+  display: inline-flex; align-items: center; padding: 0.34rem 0.8rem;
+  border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.88rem; font-weight: 600;
+}
+
+/* Scroll reveal — hidden state only after JS opts in (.reveal-ready) */
+.reveal-ready {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease var(--reveal-delay, 0ms), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-ready.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-ready { opacity: 1; transform: none; }
+}

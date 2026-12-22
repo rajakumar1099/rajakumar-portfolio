@@ -1,0 +1,30 @@
+<section id="skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <div [appReveal]="0">
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title" id="skills-heading">What I work with<span class="title-accent"></span></h2>
+      <p class="section-lead">Frontend first — Angular and TypeScript at the centre, with the supporting backend, cloud, and AI-assisted testing skills around it.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter skills by category" [appReveal]="60">
+      <button type="button" class="filter" [class.active]="active() === 'all'"
+        [attr.aria-pressed]="active() === 'all'" (click)="select('all')">All skills</button>
+      @for (group of groups; track group.id) {
+        <button type="button" class="filter" [class.active]="active() === group.id"
+          [attr.aria-pressed]="active() === group.id" (click)="select(group.id)">{{ group.label }}</button>
+      }
+    </div>
+    <div class="grid">
+      @for (group of visible(); track group.id; let i = $index) {
+        <article class="group card" [appReveal]="i * 80">
+          <h3>{{ group.label }}</h3>
+          @if (group.note) { <p class="note">{{ group.note }}</p> }
+          <ul>
+            @for (skill of group.skills; track skill) {
+              <li class="chip">{{ skill }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

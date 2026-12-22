@@ -1,0 +1,36 @@
+.timeline { position: relative; display: grid; gap: 1.4rem; padding-left: 2.2rem; }
+.timeline::before, .timeline::after {
+  content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 3px; border-radius: 99px;
+}
+.timeline::before { background: var(--border); }
+.timeline::after {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  transform-origin: top; transform: scaleY(var(--tl, 0));
+}
+.role { position: relative; }
+.dot {
+  position: absolute; left: -2.2rem; top: 1.7rem; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--surface); border: 5px solid var(--accent); z-index: 1;
+}
+.role-card { padding: clamp(1.3rem, 4vw, 2rem); transition: transform 0.25s ease, border-color 0.25s ease; }
+.role-card:hover { transform: translateY(-3px); border-color: var(--accent-2); }
+.role-head { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; justify-content: space-between; margin-bottom: 1rem; }
+h3 { font-family: var(--font-head); font-size: 1.3rem; margin: 0; }
+.company { margin: 0.15rem 0 0; color: var(--accent); font-weight: 800; }
+.role-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.period { font-family: var(--font-mono); font-size: 0.86rem; color: var(--muted); font-weight: 700; }
+.badge { padding: 0.28rem 0.75rem; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 800; }
+ul { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: 0.55rem; }
+li::marker { color: var(--accent); }
+.toggle {
+  margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.4rem;
+  background: none; border: 0; padding: 0.3rem 0; cursor: pointer; font: inherit;
+  font-weight: 800; color: var(--accent);
+}
+.toggle svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+.toggle svg.up { transform: rotate(180deg); }
+@media (max-width: 560px) {
+  .timeline { padding-left: 1.7rem; }
+  .dot { left: -1.7rem; width: 17px; height: 17px; border-width: 4px; }
+  .role-meta { align-items: flex-start; }
+}

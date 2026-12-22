@@ -1,0 +1,32 @@
+<div class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
+<app-header />
+<main>
+  <app-hero />
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      @for (item of marquee; track item) { <span>{{ item }}</span> }
+      @for (item of marquee; track 'dup-' + item) { <span>{{ item }}</span> }
+    </div>
+  </div>
+  <app-about />
+  <app-skills />
+  <app-experience />
+  <app-projects />
+  <app-credentials />
+  <app-contact />
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© {{ year }} {{ profile.name }} · {{ profile.title }} · {{ profile.location }}</p>
+    <nav aria-label="Footer">
+      <a [href]="social.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a [href]="social.linkedinUrl || '#'" (click)="social.openLinkedIn($event)"
+         [attr.target]="social.linkedinUrl ? '_blank' : null" rel="noopener noreferrer">LinkedIn</a>
+      <a [href]="'mailto:' + profile.email">Email</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+@if (toast.message(); as message) {
+  <div class="toast" role="status" aria-live="polite">{{ message }}</div>
+}
