@@ -20,6 +20,6 @@ echo "Container status:"
 docker compose ps
 
 echo "Local health check:"
-curl -fsSI http://127.0.0.1:8080 | head -n 1
+curl -fsSI http://127.0.0.1:8081 | head -n 1
 
 echo "Done. Public site: https://rajakumar.pro"

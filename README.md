@@ -56,7 +56,8 @@ internet through a Cloudflare Tunnel — no open ports or static IP needed.
 Two containers run via `docker-compose.yml`:
 
 - **portfolio** — multi-stage Docker build (Node 24 → nginx) serving the
-  Angular app; bound to `127.0.0.1:8080` on the server only.
+  Angular app; bound to `127.0.0.1:8081` on the server only (port 8080 is
+  already used by another app on this server).
 - **cloudflared** — Cloudflare Tunnel connector; public traffic for
   `rajakumar.pro` arrives through the tunnel to `portfolio:80`.
 
@@ -90,10 +91,29 @@ nano .env          # paste the real TUNNEL_TOKEN
 docker compose up -d --build
 docker compose ps
 docker compose logs -f cloudflared   # check the tunnel connects
-curl -I http://127.0.0.1:8080        # local check
+curl -I http://127.0.0.1:8081        # local check
 ```
 
 Then open **https://rajakumar.pro**.
+
+### Using an already-running cloudflared container
+
+If a `cloudflared` container (e.g. `cloudflared_tunnel`) is already running
+on the server for an existing tunnel, don't start the `cloudflared` service
+from this compose file. Run only the portfolio, attach the existing
+cloudflared container to this project's network, and point the tunnel's
+Public Hostname at the portfolio container by name — `localhost` will not
+work from inside the cloudflared container:
+
+```bash
+docker compose up -d --build portfolio
+curl -I http://127.0.0.1:8081        # local check
+docker network connect rajakumar-portfolio_default cloudflared_tunnel
+```
+
+Then in the existing tunnel's **Public Hostname** tab, add:
+`rajakumar.pro` → Type `HTTP`, URL `rajakumar-portfolio:80`
+(optionally repeat for `www`).
 
 ### Updating
 
