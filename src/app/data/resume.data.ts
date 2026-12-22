@@ -37,7 +37,7 @@ export const PROFILE = {
   email: 'rajakumarsaravanan@gmail.com',
   noticePeriod: '45 days',
   summary:
-    'Angular Developer with 6+ years of experience developing scalable enterprise web applications, with strong expertise in Angular (versions 12 through the latest), TypeScript, JavaScript, HTML5, CSS3, RxJS, and NgRx, supported by Core Java basics and Java / Spring Boot REST API exposure. Skilled in building responsive, high-performance user interfaces and integrating REST APIs. Experienced in real-time features using Server-Sent Events (SSE) and WebSockets, multi-tenant authorization, debugging, problem-solving, and application performance optimization. Good understanding of microservices architecture and API integration, with hands-on experience in Git, CI/CD pipelines, and Agile / Scrum delivery. Skilled in AI-assisted development using Muse, Microsoft 365 Copilot, Claude, and Gemini for writing tests and managing code, with hands-on experience writing Playwright UI test cases using MCP tools.',
+    'Angular Developer with 6.5 years of experience developing scalable enterprise web applications, with strong expertise in Angular (versions 12 through the latest), TypeScript, JavaScript, HTML5, CSS3, RxJS, and NgRx, supported by Core Java basics and Java / Spring Boot REST API exposure. Skilled in building responsive, high-performance user interfaces and integrating REST APIs. Experienced in real-time features using Server-Sent Events (SSE) and WebSockets, multi-tenant authorization, debugging, problem-solving, and application performance optimization. Good understanding of microservices architecture and API integration, with hands-on experience in Git, CI/CD pipelines, and Agile / Scrum delivery. Skilled in AI-assisted development using Muse, Microsoft 365 Copilot, Claude, and Gemini for writing tests and managing code, with hands-on experience writing Playwright UI test cases using MCP tools.',
   strengths: [
     {
       heading: 'Angular at the core',
@@ -53,7 +53,7 @@ export const PROFILE = {
     },
   ],
   stats: [
-    { value: 6, suffix: '+', label: 'Years of experience' },
+    { value: 6.5, suffix: '', label: 'Years of experience' },
     { value: 3, suffix: '', label: 'Companies' },
     { value: 4, suffix: '', label: 'Awards' },
     { value: 45, suffix: ' days', label: 'Notice period' },

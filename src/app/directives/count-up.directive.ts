@@ -11,7 +11,9 @@ export class CountUpDirective implements OnInit, OnDestroy {
   ngOnInit(): void {
     const node = this.el.nativeElement;
     const target = this.appCountUp();
-    const render = (value: number) => (node.textContent = `${value}${this.suffix()}`);
+    const decimals = Number.isInteger(target) ? 0 : 1;
+    const render = (value: number) =>
+      (node.textContent = `${value.toFixed(decimals)}${this.suffix()}`);
     render(target); // correct value even if animation never runs
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !('IntersectionObserver' in window)) return;
@@ -24,7 +26,7 @@ export class CountUpDirective implements OnInit, OnDestroy {
         const tick = (now: number) => {
           const progress = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          render(Math.round(target * eased));
+          render(decimals ? target * eased : Math.round(target * eased));
           if (progress < 1) this.frame = requestAnimationFrame(tick);
         };
         this.frame = requestAnimationFrame(tick);
