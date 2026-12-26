@@ -19,8 +19,8 @@ h1 { font-family: var(--font-head); font-size: clamp(2.6rem, 7.5vw, 4.4rem); lin
 .meta svg { width: 19px; height: 19px; color: var(--accent); }
 .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .hero-visual { position: relative; min-height: 420px; }
-.avatar-card { margin: 0; width: min(270px, 62vw); padding: 1rem 1rem 0; overflow: hidden; transform: rotate(-2deg); }
-.avatar-art { display: block; height: 340px; width: 100%; }
+.avatar-card { margin: 0; width: min(270px, 62vw); padding: 1rem; overflow: hidden; transform: rotate(-2deg); }
+.avatar-art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 14px; }
 .code-card { position: absolute; right: 0; bottom: -8px; width: min(360px, 88vw); padding: 0; overflow: hidden; transform: rotate(1.5deg); }
 .code-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
 .code-head span { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
@@ -37,6 +37,5 @@ h1 { font-family: var(--font-head); font-size: clamp(2.6rem, 7.5vw, 4.4rem); lin
 @media (max-width: 480px) {
   .ctas .btn { flex: 1 1 42%; }
   .avatar-card { width: 200px; }
-  .avatar-art { height: 260px; }
   .hero-visual { min-height: 360px; }
 }
